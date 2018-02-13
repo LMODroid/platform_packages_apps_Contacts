@@ -20,7 +20,6 @@ import android.accounts.AccountManager;
 import android.content.Context;
 
 import com.android.contacts.model.account.AccountWithDataSet;
-import com.android.contacts.model.account.GoogleAccountType;
 import com.android.contacts.preference.ContactsPreferences;
 
 import java.util.Collections;
@@ -30,24 +29,16 @@ import java.util.List;
 public final class DeviceLocalAccountLocator {
 
     private final Context mContext;
-    private final AccountManager mAccountManager;
     private final List<AccountWithDataSet> mLocalAccount;
 
-    public DeviceLocalAccountLocator(Context context, AccountManager accountManager) {
+    public DeviceLocalAccountLocator(Context context) {
         mContext = context;
-        mAccountManager = accountManager;
         mLocalAccount = Collections.singletonList(AccountWithDataSet.getLocalAccount(context));
     }
 
     /** Returns a list of device local accounts */
     public List<AccountWithDataSet> getDeviceLocalAccounts() {
-        @SuppressWarnings("MissingPermission")
-        final Account[] accounts =
-                mAccountManager.getAccountsByType(GoogleAccountType.ACCOUNT_TYPE);
-
-        if (accounts.length > 0
-                && !mLocalAccount.get(0).hasData(mContext)
-                && !isDeviceLocalDefaultAccount()) {
+        if (!mLocalAccount.get(0).hasData(mContext) && !isDeviceLocalDefaultAccount()) {
             return Collections.emptyList();
         } else {
             return mLocalAccount;
