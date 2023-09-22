@@ -45,6 +45,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ListView;
 
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
@@ -207,6 +208,11 @@ public class DisplayOptionsPreferenceFragment extends PreferenceFragment
                 .registerReceiver(
                         mSaveServiceListener,
                         new IntentFilter(SimImportService.BROADCAST_SIM_IMPORT_COMPLETE));
+
+        ListView lv = view.findViewById(android.R.id.list);
+        if (lv != null) {
+            lv.setDivider(null);
+        }
     }
 
     @Override
